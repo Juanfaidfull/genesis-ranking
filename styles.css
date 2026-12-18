@@ -28,12 +28,31 @@ body {
 
 ::selection { background: var(--rosa); color: #120616; }
 
+.fondo-ciudad {
+  position: fixed;
+  inset: -12%;
+  z-index: -3;
+  background: url('assets/fondo.jpg') center / cover no-repeat;
+  filter: saturate(0.95) brightness(0.62);
+  animation: explorar 70s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes explorar {
+  0%   { transform: translate3d(-4%, -3%, 0) scale(1.08); }
+  25%  { transform: translate3d(4%, -3%, 0) scale(1.13); }
+  50%  { transform: translate3d(4%, 3%, 0) scale(1.08); }
+  75%  { transform: translate3d(-4%, 3%, 0) scale(1.13); }
+  100% { transform: translate3d(-4%, -3%, 0) scale(1.08); }
+}
+
 body::before {
   content: '';
   position: fixed;
   inset: 0;
   z-index: -2;
   background:
+    linear-gradient(180deg, rgba(8, 6, 13, 0.30), rgba(8, 6, 13, 0.62) 42%, rgba(8, 6, 13, 0.92) 100%),
     radial-gradient(900px 500px at 80% -10%, rgba(180, 92, 255, 0.22), transparent 65%),
     radial-gradient(700px 420px at 0% 20%, rgba(255, 94, 156, 0.12), transparent 65%),
     radial-gradient(700px 500px at 50% 110%, rgba(124, 58, 237, 0.14), transparent 70%);
@@ -44,8 +63,8 @@ body::before {
   inset: 0;
   z-index: -1;
   background-image:
-    linear-gradient(rgba(180, 92, 255, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(180, 92, 255, 0.055) 1px, transparent 1px);
+    linear-gradient(rgba(180, 92, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(180, 92, 255, 0.035) 1px, transparent 1px);
   background-size: 64px 64px;
   -webkit-mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 78%);
   mask-image: radial-gradient(circle at 50% 0%, #000 0%, transparent 78%);
@@ -168,13 +187,20 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 52px); }
 .boton.fantasma { background: transparent; color: var(--texto); border-color: rgba(180, 92, 255, 0.5); }
 .boton.fantasma:hover { border-color: var(--morado); box-shadow: 0 0 30px rgba(180, 92, 255, 0.25); }
 
-.hero-emblema { position: relative; display: grid; place-items: center; min-height: 300px; }
+.hero-emblema { position: relative; display: grid; place-items: center; min-height: 300px; perspective: 900px; }
 .hero-emblema img {
   width: min(300px, 70%);
   border-radius: 50%;
   box-shadow: 0 0 80px rgba(180, 92, 255, 0.35), 0 0 2px #fff inset;
   position: relative;
   z-index: 2;
+  transform-style: preserve-3d;
+  animation: moneda 7s linear infinite;
+}
+
+@keyframes moneda {
+  from { transform: rotateY(0deg); }
+  to   { transform: rotateY(360deg); }
 }
 .aro {
   position: absolute;
