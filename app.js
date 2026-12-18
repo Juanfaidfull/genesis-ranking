@@ -18,7 +18,7 @@ let viewer = null;
 let timerEvento = null;
 
 const CLIENT_ID = '1583259106507231346';
-const REDIRECT = location.origin + '/';
+const REDIRECT = location.origin + location.pathname;
 const OAUTH = 'https://discord.com/oauth2/authorize'
   + `?client_id=${CLIENT_ID}&response_type=token`
   + `&redirect_uri=${encodeURIComponent(REDIRECT)}&scope=identify`;
