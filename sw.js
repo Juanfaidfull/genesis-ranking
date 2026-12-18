@@ -1,4 +1,4 @@
-const CACHE = 'genesis-city-v1';
+const CACHE = 'genesis-city-v2';
 const SHELL = [
   './', './index.html', './styles.css', './app.js', './manifest.webmanifest',
   './assets/logo_gc.png', './assets/icono-192.png', './assets/icono-512.png',

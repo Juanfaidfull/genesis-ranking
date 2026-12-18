@@ -163,7 +163,7 @@ function renderMapa() {
 
   const grid = $('#mapa-grid');
   if (grid) {
-    grid.innerHTML = (m.distritos || []).map((d) => {
+    const zonas = (m.distritos || []).map((d, i) => {
       const c = ctrl.get(d.clave) || { control: 'Neutral', puntos: {} };
       const total = Math.max(1, Object.values(c.puntos || {}).reduce((a, b) => a + b, 0));
       const control = c.control === 'Neutral'
@@ -173,19 +173,29 @@ function renderMapa() {
         const v = c.puntos?.[f.clave] || 0;
         return `<div class="fila-faccion"><span>${f.emoji}</span><i style="width:${(v / total) * 100}%;background:${f.color}"></i><b>${v}</b></div>`;
       }).join('');
-      return `<article class="distrito" style="--c:${control.color}">
-        <div class="distrito-top"><span>${d.emoji}</span><strong>${d.nombre}</strong></div>
-        <div class="distrito-control">${control.emoji} ${control.nombre}</div>
-        <div class="distrito-barras">${barras}</div>
+      return `<article class="zona zona-${i}" style="--c:${control.color};--t:${control.color}22">
+        <div class="zona-top"><span class="zona-emoji">${d.emoji}</span><strong>${d.nombre}</strong></div>
+        <div class="zona-control">${control.emoji} ${control.nombre}</div>
+        <div class="zona-barras">${barras}</div>
       </article>`;
     }).join('');
+
+    grid.innerHTML = `<div class="mapa-plano">
+      <div class="calle calle-h"></div>
+      <div class="calle calle-v"></div>
+      <div class="rotonda">✦</div>
+      ${zonas}
+      <span class="brujula">N</span>
+      <span class="mapa-rio"></span>
+      <span class="mapa-parque"></span>
+    </div>`;
   }
 
   const totales = $('#mapa-totales');
   if (totales) {
     totales.innerHTML = (m.facciones || []).map((f) => {
       const v = (m.control || []).reduce((s, c) => s + (c.puntos?.[f.clave] || 0), 0);
-      return `<div><span style="color:${f.color}">${f.emoji} ${f.nombre}</span><b>${v}</b></div>`;
+      return `<div class="chip-faccion" style="--c:${f.color}"><span>${f.emoji} ${f.nombre}</span><b>${v}</b></div>`;
     }).join('');
   }
 }
