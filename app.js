@@ -245,8 +245,22 @@ function renderMovimientos() {
 
 // ---------------------------------------------------------------- inicio
 const FUENTE_DATOS = 'https://gist.githubusercontent.com/Juanfaidfull/e3145cb09d84f6bce3266432e47cc6c7/raw/datos.json';
+const SUPA_URL = 'https://fqbnlcxrejmyjddfslcm.supabase.co';
+const SUPA_ANON = 'sb_publishable_m6g3GMDpXg6IpC0xQbCzuA_J51urExA';
+
+async function desdeSupabase() {
+  const res = await fetch(`${SUPA_URL}/rest/v1/dashboard?id=eq.1&select=datos`, {
+    headers: { apikey: SUPA_ANON, Authorization: `Bearer ${SUPA_ANON}` },
+    cache: 'no-store',
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const filas = await res.json();
+  if (!filas[0]?.datos) throw new Error('sin datos');
+  return filas[0].datos;
+}
 
 async function cargarDatos() {
+  try { return await desdeSupabase(); } catch { /* siguiente fuente */ }
   try {
     const res = await fetch(`${FUENTE_DATOS}?t=${Date.now()}`, { cache: 'no-store' });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
