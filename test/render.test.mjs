@@ -35,7 +35,7 @@ test('la página se renderiza con datos.json', async () => {
   assert.match(doc.querySelector('#total').textContent, /𝓖\$/);
   assert.ok(doc.querySelectorAll('#catalogo-grid .item').length > 0);
   assert.ok(doc.querySelectorAll('#orden-lista .rol').length > 0);
-  assert.equal(doc.querySelectorAll('#pills button').length, 8);
+  assert.equal(doc.querySelectorAll('#pills button').length, 9);
   assert.ok(doc.querySelector('#sesion .entrar'));
   window.close();
 });

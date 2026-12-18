@@ -153,6 +153,43 @@ function renderEconomia() {
     </li>`).join('');
 }
 
+// ---------------------------------------------------------------- mapa
+function renderMapa() {
+  const m = D.mapa || { distritos: [], facciones: [], control: [] };
+  const fac = new Map((m.facciones || []).map((f) => [f.clave, f]));
+  const ctrl = new Map((m.control || []).map((c) => [c.clave, c]));
+  const nota = $('#mapa-nota');
+  if (nota) nota.textContent = `TESORO ${dinero(D.tesoro || 0)} · ${D.anuncios || 0} ANUNCIOS`;
+
+  const grid = $('#mapa-grid');
+  if (grid) {
+    grid.innerHTML = (m.distritos || []).map((d) => {
+      const c = ctrl.get(d.clave) || { control: 'Neutral', puntos: {} };
+      const total = Math.max(1, Object.values(c.puntos || {}).reduce((a, b) => a + b, 0));
+      const control = c.control === 'Neutral'
+        ? { nombre: 'Neutral', emoji: '⚪', color: '#9e9e9e' }
+        : fac.get(c.control) || { nombre: c.control, emoji: '🏴', color: '#9e9e9e' };
+      const barras = (m.facciones || []).map((f) => {
+        const v = c.puntos?.[f.clave] || 0;
+        return `<div class="fila-faccion"><span>${f.emoji}</span><i style="width:${(v / total) * 100}%;background:${f.color}"></i><b>${v}</b></div>`;
+      }).join('');
+      return `<article class="distrito" style="--c:${control.color}">
+        <div class="distrito-top"><span>${d.emoji}</span><strong>${d.nombre}</strong></div>
+        <div class="distrito-control">${control.emoji} ${control.nombre}</div>
+        <div class="distrito-barras">${barras}</div>
+      </article>`;
+    }).join('');
+  }
+
+  const totales = $('#mapa-totales');
+  if (totales) {
+    totales.innerHTML = (m.facciones || []).map((f) => {
+      const v = (m.control || []).reduce((s, c) => s + (c.puntos?.[f.clave] || 0), 0);
+      return `<div><span style="color:${f.color}">${f.emoji} ${f.nombre}</span><b>${v}</b></div>`;
+    }).join('');
+  }
+}
+
 // ---------------------------------------------------------------- buscados
 function renderBuscados() {
   const lista = D.buscados || [];
@@ -285,6 +322,7 @@ async function main() {
   renderDatos();
   renderRanking();
   renderEconomia();
+  renderMapa();
   renderBuscados();
   renderEvento();
   renderCatalogo();
@@ -302,6 +340,7 @@ async function main() {
       renderDatos();
       renderRanking();
       renderEconomia();
+      renderMapa();
       renderBuscados();
       renderEvento();
       renderCatalogo(tab);
@@ -309,12 +348,16 @@ async function main() {
       renderMovimientos();
     } catch { /* sin red */ }
   }, 5 * 60 * 1000);
+
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
 }
 
 
 // ---------------------------------------------------------------- navegación por pantallas
-const PANELES = ['inicio', 'ranking', 'economia', 'buscados', 'evento', 'mercado', 'orden', 'movimientos'];
-const ETIQUETAS = ['Inicio', 'Ranking', 'Economía', 'Buscados', 'Evento', 'Mercado', 'La Orden', 'Movimientos'];
+const PANELES = ['inicio', 'ranking', 'economia', 'mapa', 'buscados', 'evento', 'mercado', 'orden', 'movimientos'];
+const ETIQUETAS = ['Inicio', 'Ranking', 'Economía', 'Mapa', 'Buscados', 'Evento', 'Mercado', 'La Orden', 'Movimientos'];
 let actual = 0;
 
 function moverIndicador() {
