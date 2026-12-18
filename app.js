@@ -36,13 +36,13 @@ function tokenGuardado() {
   const hash = new URLSearchParams(location.hash.slice(1));
   const token = hash.get('access_token');
   if (token) {
-    sessionStorage.setItem('discord_token', token);
-    sessionStorage.setItem('discord_exp', String(Date.now() + (Number(hash.get('expires_in')) || 0) * 1000));
+    localStorage.setItem('discord_token', token);
+    localStorage.setItem('discord_exp', String(Date.now() + (Number(hash.get('expires_in')) || 0) * 1000));
     history.replaceState(null, '', location.pathname + location.search);
     return token;
   }
-  const t = sessionStorage.getItem('discord_token');
-  const exp = Number(sessionStorage.getItem('discord_exp') || 0);
+  const t = localStorage.getItem('discord_token');
+  const exp = Number(localStorage.getItem('discord_exp') || 0);
   return t && (!exp || Date.now() < exp) ? t : null;
 }
 
@@ -53,7 +53,7 @@ async function cargarDiscord() {
     const res = await fetch('https://discord.com/api/v10/users/@me', {
       headers: { Authorization: `Bearer ${token}` },
     });
-    if (!res.ok) { sessionStorage.removeItem('discord_token'); return null; }
+    if (!res.ok) { localStorage.removeItem('discord_token'); return null; }
     return await res.json();
   } catch {
     return null;
@@ -87,7 +87,7 @@ function renderSesion() {
       <button type="button">Salir</button>
     </div>`;
   slot.querySelector('button').addEventListener('click', () => {
-    sessionStorage.removeItem('discord_token');
+    localStorage.removeItem('discord_token');
     viewer = null;
     renderSesion();
     renderRanking();
