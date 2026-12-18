@@ -244,8 +244,20 @@ function renderMovimientos() {
 }
 
 // ---------------------------------------------------------------- inicio
+const FUENTE_DATOS = 'https://gist.githubusercontent.com/Juanfaidfull/e3145cb09d84f6bce3266432e47cc6c7/raw/datos.json';
+
+async function cargarDatos() {
+  try {
+    const res = await fetch(`${FUENTE_DATOS}?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return await res.json();
+  } catch {
+    return await (await fetch('datos.json', { cache: 'no-store' })).json();
+  }
+}
+
 async function main() {
-  D = await (await fetch('datos.json', { cache: 'no-store' })).json();
+  D = await cargarDatos();
   SIM = D.moneda?.simbolo || SIM;
   viewer = await cargarDiscord();
   renderSesion();
