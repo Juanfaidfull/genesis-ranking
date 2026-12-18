@@ -5,7 +5,7 @@
     "simbolo": "𝓖$",
     "nombre": "Dólar de Génesis"
   },
-  "actualizado": "2026-12-18T02:32:38.443Z",
+  "actualizado": "2026-12-18T03:31:34.463Z",
   "servidor": {
     "nombre": "GÉNESIS CITY",
     "miembros": 3,
@@ -26,6 +26,7 @@
   },
   "top": [
     {
+      "id": "1284648655592095786",
       "alias": "Ciudadano 5786",
       "nivel": 1,
       "total": 1167,
@@ -37,12 +38,17 @@
   ],
   "buscados": [
     {
+      "id": "1284648655592095786",
       "alias": "Ciudadano 5786",
       "heat": 0,
       "nivel": 1
     }
   ],
-  "evento": null,
+  "evento": {
+    "nombre": "Noche de suerte",
+    "emoji": "🍀",
+    "hasta": 1797566946020
+  },
   "transacciones": [
     {
       "alias": "Ciudadano 5786",
@@ -289,54 +295,5 @@
       "color": "#9e9e9e",
       "posicion": 8
     }
-  ],
-  "academia": {
-    "total": 165,
-    "materias": [
-      {
-        "materia": "Matemáticas",
-        "total": 28
-      },
-      {
-        "materia": "Inglés",
-        "total": 12
-      },
-      {
-        "materia": "Francés",
-        "total": 8
-      },
-      {
-        "materia": "Ciencias Naturales",
-        "total": 14
-      },
-      {
-        "materia": "Ciencias Sociales",
-        "total": 23
-      },
-      {
-        "materia": "Educación Artística",
-        "total": 4
-      },
-      {
-        "materia": "Educación Física",
-        "total": 13
-      },
-      {
-        "materia": "Formación Humana",
-        "total": 12
-      },
-      {
-        "materia": "Lengua Española",
-        "total": 38
-      },
-      {
-        "materia": "Opt. Lengua Española",
-        "total": 7
-      },
-      {
-        "materia": "Opt. de Sociales",
-        "total": 6
-      }
-    ]
-  }
+  ]
 }

@@ -20,13 +20,7 @@ test('la página se renderiza con datos.json', async () => {
   const { window } = dom;
 
   window.fetch = async () => ({ ok: true, json: async () => datos });
-  window.matchMedia = () => ({ matches: true, addEventListener() {}, removeEventListener() {} });
-  window.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} };
   window.requestAnimationFrame = (cb) => setTimeout(() => cb(window.performance.now()), 0);
-  window.HTMLCanvasElement.prototype.getContext = () => ({
-    clearRect() {}, beginPath() {}, arc() {}, fill() {}, moveTo() {}, lineTo() {}, stroke() {},
-    set fillStyle(_v) {}, set strokeStyle(_v) {}, set lineWidth(_v) {},
-  });
 
   window.eval(app);
   await new Promise((r) => setTimeout(r, 120));
@@ -38,6 +32,6 @@ test('la página se renderiza con datos.json', async () => {
   assert.ok(doc.querySelectorAll('#orden-lista .orden-fila').length > 0);
   assert.match(doc.querySelector('#dona-total').textContent, /𝓖\$/);
   assert.ok(doc.querySelector('#evento-nombre').textContent.length > 0);
-  assert.ok(doc.querySelector('#ticker').textContent.includes('GENESIS CITY'));
+  assert.ok(doc.querySelector('#discord-slot .discord-btn'));
   window.close();
 });

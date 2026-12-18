@@ -3,72 +3,105 @@ const NF = new Intl.NumberFormat('es-DO');
 const fmt = (n) => NF.format(Math.round(Number(n) || 0));
 let D = null;
 let SIM = '𝓖$';
+let viewer = null;
+
+const CLIENT_ID = '1583259106507231346';
+const REDIRECT = location.origin + '/';
+const OAUTH = 'https://discord.com/oauth2/authorize'
+  + `?client_id=${CLIENT_ID}&response_type=token`
+  + `&redirect_uri=${encodeURIComponent(REDIRECT)}&scope=identify`;
 
 const dinero = (n) => `${SIM} ${fmt(n)}`;
 const fecha = (ts) => new Date(ts).toLocaleDateString('es-DO', { day: '2-digit', month: 'short' });
 const hora = (ts) => new Date(ts).toLocaleTimeString('es-DO', { hour: '2-digit', minute: '2-digit' });
 const estrellas = (heat) => {
   const n = Math.max(0, Math.min(5, Math.ceil((Number(heat) || 0) / 20)));
-  return '⭐'.repeat(n) + '☆'.repeat(5 - n);
+  return '★'.repeat(n) + '☆'.repeat(5 - n);
 };
 
-function animarNumero(el, objetivo, conMoneda = false) {
-  const inicio = performance.now();
-  const dur = 1200;
-  const paso = (t) => {
-    const p = Math.min(1, (t - inicio) / dur);
-    const v = Math.floor(objetivo * (1 - Math.pow(1 - p, 3)));
-    el.textContent = conMoneda ? `${SIM} ${fmt(v)}` : fmt(v);
-    if (p < 1) requestAnimationFrame(paso);
-  };
-  requestAnimationFrame(paso);
+// ---------------------------------------------------------------- Discord
+function tokenGuardado() {
+  const hash = new URLSearchParams(location.hash.slice(1));
+  const token = hash.get('access_token');
+  if (token) {
+    sessionStorage.setItem('discord_token', token);
+    sessionStorage.setItem('discord_exp', String(Date.now() + (Number(hash.get('expires_in')) || 0) * 1000));
+    history.replaceState(null, '', location.pathname + location.search);
+    return token;
+  }
+  const t = sessionStorage.getItem('discord_token');
+  const exp = Number(sessionStorage.getItem('discord_exp') || 0);
+  return t && (!exp || Date.now() < exp) ? t : null;
 }
 
-// ---------------------------------------------------------------- HUD
-function renderHud() {
-  animarNumero($('#hud-jugadores'), D.resumen.jugadores);
-  animarNumero($('#hud-dinero'), D.resumen.dineroTotal, true);
-  animarNumero($('#hud-clases'), D.academia?.total || 0);
-  animarNumero($('#hud-miembros'), D.servidor.miembros || 0);
+async function cargarDiscord() {
+  const token = tokenGuardado();
+  if (!token) return null;
+  try {
+    const res = await fetch('https://discord.com/api/v10/users/@me', { headers: { Authorization: `Bearer ${token}` } });
+    if (!res.ok) { sessionStorage.removeItem('discord_token'); return null; }
+    return await res.json();
+  } catch { return null; }
+}
+
+function avatarUrl(u) {
+  if (u.avatar) return `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=128`;
+  const n = Number((BigInt(u.id) >> 22n) % 6n);
+  return `https://cdn.discordapp.com/embed/avatars/${n}.png`;
+}
+
+function renderDiscord() {
+  const slot = $('#discord-slot');
+  if (viewer) {
+    slot.innerHTML = `<div class="cuenta"><img src="${avatarUrl(viewer)}" alt="">
+      <span>${viewer.global_name || viewer.username}</span>
+      <button id="salir-discord" title="Desconectar">×</button></div>`;
+    slot.querySelector('#salir-discord').addEventListener('click', () => {
+      sessionStorage.removeItem('discord_token');
+      viewer = null;
+      renderDiscord();
+      renderRanking();
+    });
+  } else {
+    slot.innerHTML = `<a class="discord-btn" href="${OAUTH}">CONECTAR DISCORD</a>`;
+  }
+}
+
+// ---------------------------------------------------------------- datos
+function renderDatos() {
+  const r = D.resumen;
+  $('#dato-jugadores').textContent = fmt(r.jugadores);
+  $('#dato-dinero').textContent = `${SIM} ${fmt(r.dineroTotal)}`;
+  $('#dato-miembros').textContent = fmt(D.servidor.miembros);
+  $('#dato-boosts').textContent = fmt(D.servidor.boosts);
+  $('#hero-dato').textContent = `${r.jugadores} ciudadanos · ${dinero(r.dineroTotal)} en circulación · nivel medio ${r.nivelMedio}`;
+  $('#fecha-hero').textContent = new Date().toLocaleDateString('es-DO', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
   $('#actualizado').textContent = `ACTUALIZADO ${fecha(D.actualizado).toUpperCase()} ${hora(D.actualizado)}`;
   $('#anio').textContent = new Date().getFullYear();
-}
-
-// ---------------------------------------------------------------- ticker
-function renderTicker() {
-  const lider = D.top[0]?.alias || 'Nadie aún';
-  const items = [
-    ['EVENTO', D.evento ? D.evento.nombre : 'Ciudad en calma'],
-    ['LÍDER', lider],
-    ['MERCADO', 'Negro abierto'],
-    ['ORDEN', 'Vigilando la ciudad'],
-    ['ACADEMIA', `${D.academia?.total || 0} clases publicadas`],
-    ['BANCO', 'Interés diario disponible'],
-    ['GENESIS CITY', 'La ciudad no duerme'],
-  ];
-  const html = items.map(([k, v]) => `<span class="ticker-item"><b>${k}</b> · ${v}</span>`).join('');
-  $('#ticker').innerHTML = html + html;
 }
 
 // ---------------------------------------------------------------- ranking
 function renderRanking() {
   const lista = D.top || [];
   const max = Math.max(1, ...lista.map((x) => x.total));
-  const medallas = ['🥇', '🥈', '🥉'];
-  const html = lista.map((x, i) => `
-    <div class="ranking-fila">
-      <div class="puesto">${medallas[i] || '#' + (i + 1)}</div>
+  const html = lista.map((x, i) => {
+    const yo = viewer && String(x.id) === String(viewer.id);
+    const nombre = yo ? (viewer.global_name || viewer.username) : x.alias;
+    return `<div class="ranking-fila ${yo ? 'yo' : ''}">
+      <div class="puesto">${String(i + 1).padStart(2, '0')}</div>
       <div class="ranking-datos">
         <div class="ranking-nombre">
-          <strong>${x.alias}</strong>
-          <span class="nivel-chip">NIVEL ${x.nivel}</span>
+          <strong>${nombre}</strong>
+          <span class="nivel-chip">NV ${x.nivel}</span>
+          ${yo ? '<span class="yo-chip">TÚ</span>' : ''}
         </div>
         <div class="barra-rank"><i data-ancho="${Math.round((x.total / max) * 100)}"></i></div>
       </div>
       <div class="monto">${dinero(x.total)}</div>
-    </div>`).join('');
+    </div>`;
+  }).join('');
   $('#ranking-lista').innerHTML = html + (lista.length < 3
-    ? '<div class="vacio">La ciudad espera más ciudadanos. Únete al servidor y aparece aquí.</div>' : '');
+    ? '<div class="vacio">La ciudad espera más ciudadanos.</div>' : '');
   requestAnimationFrame(() => {
     document.querySelectorAll('.barra-rank i').forEach((el) => { el.style.width = `${el.dataset.ancho}%`; });
   });
@@ -78,9 +111,9 @@ function renderRanking() {
 function renderEconomia() {
   const r = D.resumen;
   const partes = [
-    { nombre: 'Efectivo', valor: r.efectivo, color: '#39ff14' },
-    { nombre: 'Banco', valor: r.banco, color: '#00e5ff' },
-    { nombre: 'Sucio', valor: r.sucio, color: '#8a2be2' },
+    { nombre: 'Efectivo', valor: r.efectivo, color: '#6affb0' },
+    { nombre: 'Banco', valor: r.banco, color: '#b45cff' },
+    { nombre: 'Sucio', valor: r.sucio, color: '#ff5e9c' },
   ];
   const total = Math.max(1, r.dineroTotal);
   let acumulado = 0;
@@ -98,18 +131,18 @@ function renderEconomia() {
 // ---------------------------------------------------------------- buscados
 function renderBuscados() {
   const lista = D.buscados || [];
-  $('#buscados').innerHTML = lista.length ? lista.map((x) => `
+  $('#lista-buscados').innerHTML = lista.length ? lista.map((x) => `
     <li>
       <span class="nombre">${x.alias}</span>
       <span class="estrellas">${estrellas(x.heat)}</span>
       <span class="barra-heat"><i style="width:${Math.min(100, x.heat || 0)}%"></i></span>
-    </li>`).join('') : '<div class="vacio">Nadie está siendo buscado ahora mismo.</div>';
+    </li>`).join('') : '<div class="vacio">Nadie está siendo buscado.</div>';
 }
 
 // ---------------------------------------------------------------- evento
 const DESC_EVENTO = {
   'Fiebre de oro': 'Los trabajos pagan más mientras dure el evento.',
-  'Ola de crimen': 'Los atracos dan más botín, pero la búsqueda policial sube más rápido.',
+  'Ola de crimen': 'Los atracos dan más botín, pero la búsqueda sube más rápido.',
   'Tregua policial': 'La búsqueda sube la mitad durante la tregua.',
   'Feria negra': 'Descuento en toda la tienda de la ciudad.',
   'Noche de suerte': 'Los premios de los minijuegos pagan más.',
@@ -118,13 +151,13 @@ let timerEvento = null;
 function renderEvento() {
   const ev = D.evento;
   if (!ev) {
-    $('#evento-icono').textContent = '🌆';
-    $('#evento-nombre').textContent = 'La ciudad está en calma';
-    $('#evento-detalle').textContent = 'No hay eventos activos. Vuelve pronto.';
+    $('#evento-emoji').textContent = '🌆';
+    $('#evento-nombre').textContent = 'Sin eventos';
+    $('#evento-detalle').textContent = 'La ciudad está en calma.';
     $('#evento-tiempo').textContent = '';
     return;
   }
-  $('#evento-icono').textContent = ev.emoji || '🔥';
+  $('#evento-emoji').textContent = ev.emoji || '🔥';
   $('#evento-nombre').textContent = ev.nombre;
   $('#evento-detalle').textContent = DESC_EVENTO[ev.nombre] || 'Evento activo en la ciudad.';
   if (timerEvento) clearInterval(timerEvento);
@@ -142,9 +175,9 @@ function renderEvento() {
 // ---------------------------------------------------------------- catálogo
 function renderCatalogo(tab = 'armas') {
   const items = D.catalogo[tab] || [];
-  $('#catalogo-grid').innerHTML = items.map((x, i) => `
-    <div class="item" style="animation-delay:${i * 40}ms">
-      ${x.icono ? `<img src="${x.icono}" alt="">` : '<div style="width:62px"></div>'}
+  $('#catalogo-grid').innerHTML = items.map((x) => `
+    <div class="item">
+      ${x.icono ? `<img src="${x.icono}" alt="">` : '<div style="width:54px"></div>'}
       <div class="info">
         <strong>${x.nombre}</strong>
         <small>${x.desc || ''}</small>
@@ -176,7 +209,7 @@ function renderOrden() {
 const ICONO_MOV = {
   trabajo: '💼', atraco: '🔫', deposito: '🏦', retiro: '🏦', lavado: '🧼', interes: '📈',
   compra: '🛒', arresto: '🚔', mision: '🎯', minijuego: '🎮', soborno: '💵', abogado: '⚖️',
-  entrega: '🏳️', renta: '🏠',
+  entrega: '🏳️', renta: '🏠', mercado: '🛒',
 };
 function renderMovimientos() {
   const lista = D.transacciones || [];
@@ -185,75 +218,18 @@ function renderMovimientos() {
       <div><strong>${ICONO_MOV[t.tipo] || '▸'} ${t.alias}</strong>
         <div class="detalle">${t.detalle || t.tipo} · ${fecha(t.ts)} ${hora(t.ts)}</div>
       </div>
-      <div class="monto ${t.monto < 0 ? 'neg' : ''}">${t.monto < 0 ? '-' : '+'}${dinero(Math.abs(t.monto))}</div>
-    </div>`).join('') : '<div class="vacio">Todavía no hay movimientos registrados.</div>';
-}
-
-// ---------------------------------------------------------------- reveal
-function revelar() {
-  const obs = new IntersectionObserver((entradas) => {
-    for (const e of entradas) if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach((el) => obs.observe(el));
-}
-
-// ---------------------------------------------------------------- partículas
-function particulas() {
-  const canvas = $('#particulas');
-  const ctx = canvas.getContext('2d');
-  const reducido = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let ancho = 0, alto = 0, puntos = [];
-  const dpr = Math.min(2, window.devicePixelRatio || 1);
-  function medir() {
-    ancho = canvas.width = innerWidth * dpr;
-    alto = canvas.height = innerHeight * dpr;
-    canvas.style.width = innerWidth + 'px';
-    canvas.style.height = innerHeight + 'px';
-    puntos = Array.from({ length: Math.min(90, Math.floor(innerWidth / 14)) }, () => ({
-      x: Math.random() * ancho, y: Math.random() * alto,
-      vx: (Math.random() - 0.5) * 0.25 * dpr, vy: (Math.random() - 0.5) * 0.25 * dpr,
-      r: (Math.random() * 1.6 + 0.4) * dpr,
-    }));
-  }
-  function dibujar() {
-    ctx.clearRect(0, 0, ancho, alto);
-    for (const p of puntos) {
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < 0 || p.x > ancho) p.vx *= -1;
-      if (p.y < 0 || p.y > alto) p.vy *= -1;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(0,229,255,.55)';
-      ctx.fill();
-    }
-    for (let i = 0; i < puntos.length; i++) {
-      for (let j = i + 1; j < puntos.length; j++) {
-        const a = puntos[i], b = puntos[j];
-        const d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (d < 120 * dpr) {
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
-          ctx.strokeStyle = `rgba(138,43,226,${(1 - d / (120 * dpr)) * 0.22})`;
-          ctx.lineWidth = dpr * 0.7;
-          ctx.stroke();
-        }
-      }
-    }
-    if (!reducido) requestAnimationFrame(dibujar);
-  }
-  medir();
-  dibujar();
-  addEventListener('resize', () => { medir(); if (reducido) dibujar(); });
+      <div class="monto ${t.monto < 0 ? 'neg' : ''}">${t.monto < 0 ? '−' : '+'}${dinero(Math.abs(t.monto))}</div>
+    </div>`).join('') : '<div class="vacio">Todavía no hay movimientos.</div>';
 }
 
 // ---------------------------------------------------------------- inicio
 async function main() {
-  const res = await fetch('datos.json', { cache: 'no-store' });
-  D = await res.json();
+  D = await (await fetch('datos.json', { cache: 'no-store' })).json();
   SIM = D.moneda?.simbolo || SIM;
-  document.title = `${D.marca} · Ranking de la Ciudad`;
-  renderHud();
-  renderTicker();
+  document.title = `${D.marca} · Registro de la Ciudad`;
+  viewer = await cargarDiscord();
+  renderDiscord();
+  renderDatos();
   renderRanking();
   renderEconomia();
   renderBuscados();
@@ -262,12 +238,10 @@ async function main() {
   conectarTabs();
   renderOrden();
   renderMovimientos();
-  revelar();
-  particulas();
 }
 
 main().catch((e) => {
   console.error(e);
   document.body.insertAdjacentHTML('afterbegin',
-    '<p style="padding:20px;color:#ff3131">No se pudo cargar datos.json</p>');
+    '<p style="padding:20px;color:#ff5e9c">No se pudo cargar datos.json</p>');
 });
