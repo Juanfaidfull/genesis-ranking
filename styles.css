@@ -30,12 +30,24 @@ body {
 
 .fondo-ciudad {
   position: fixed;
-  inset: -12%;
+  inset: 0;
+  height: 100vh;
+  height: 100lvh;
   z-index: -3;
+  overflow: hidden;
+  background: var(--fondo);
+  pointer-events: none;
+}
+
+.fondo-ciudad-img {
+  position: absolute;
+  inset: -12%;
   background: url('assets/fondo.jpg') center / cover no-repeat;
   filter: saturate(0.95) brightness(0.62);
   animation: explorar 70s ease-in-out infinite;
   will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
 @keyframes explorar {
@@ -202,23 +214,6 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 52px); }
   from { transform: rotateY(0deg); }
   to   { transform: rotateY(360deg); }
 }
-.aro {
-  position: absolute;
-  width: min(330px, 78%);
-  aspect-ratio: 1;
-  border: 1px dashed rgba(255, 94, 156, 0.4);
-  border-radius: 50%;
-  animation: girar 28s linear infinite;
-}
-.aro::after {
-  content: '';
-  position: absolute;
-  inset: 14px;
-  border: 1px solid rgba(180, 92, 255, 0.25);
-  border-radius: 50%;
-}
-@keyframes girar { to { transform: rotate(360deg); } }
-
 .vertical {
   position: absolute;
   right: -6px;
@@ -425,7 +420,6 @@ main { max-width: 1240px; margin: 0 auto; padding: 0 clamp(18px, 4vw, 52px); }
   .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 40px; }
   .hero-emblema { order: -1; min-height: 210px; }
   .hero-emblema img { width: 160px; }
-  .aro { width: 185px; }
   .vertical { display: none; }
   .tira-datos { grid-template-columns: repeat(2, 1fr); }
   .tira-datos > div:nth-child(2) { border-right: 0; }
