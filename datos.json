@@ -1,0 +1,342 @@
+{
+  "ciudad": "Genesis City",
+  "marca": "GENESIS CITY",
+  "moneda": {
+    "simbolo": "𝓖$",
+    "nombre": "Dólar de Génesis"
+  },
+  "actualizado": "2026-12-18T02:32:38.443Z",
+  "servidor": {
+    "nombre": "GÉNESIS CITY",
+    "miembros": 3,
+    "boosts": 0,
+    "tier": 0,
+    "canales": 57,
+    "roles": 23,
+    "emojis": 50,
+    "icono": "https://cdn.discordapp.com/icons/1583265400034955317/fb68dc4fb45afa5aa5cc56e25f6589c3.png?size=256"
+  },
+  "resumen": {
+    "jugadores": 1,
+    "dineroTotal": 1167,
+    "efectivo": 0,
+    "banco": 1167,
+    "sucio": 0,
+    "nivelMedio": 1
+  },
+  "top": [
+    {
+      "alias": "Ciudadano 5786",
+      "nivel": 1,
+      "total": 1167,
+      "efectivo": 0,
+      "banco": 1167,
+      "sucio": 0,
+      "heat": 0
+    }
+  ],
+  "buscados": [
+    {
+      "alias": "Ciudadano 5786",
+      "heat": 0,
+      "nivel": 1
+    }
+  ],
+  "evento": null,
+  "transacciones": [
+    {
+      "alias": "Ciudadano 5786",
+      "tipo": "deposito",
+      "monto": 567,
+      "detalle": "Efectivo al banco",
+      "ts": 1797552171802
+    },
+    {
+      "alias": "Ciudadano 5786",
+      "tipo": "deposito",
+      "monto": 200,
+      "detalle": "Efectivo al banco",
+      "ts": 1797552160920
+    },
+    {
+      "alias": "Ciudadano 5786",
+      "tipo": "deposito",
+      "monto": 400,
+      "detalle": "Efectivo al banco",
+      "ts": 1797552144641
+    },
+    {
+      "alias": "Ciudadano 5786",
+      "tipo": "trabajo",
+      "monto": 417,
+      "detalle": "Taxi",
+      "ts": 1797551901192
+    }
+  ],
+  "catalogo": {
+    "armas": [
+      {
+        "clave": "pistola",
+        "nombre": "Pistola 9mm",
+        "precio": 2500,
+        "desc": "+5% de éxito en atracos",
+        "icono": "https://cdn.discordapp.com/emojis/1583283894634156034.png"
+      },
+      {
+        "clave": "subfusil",
+        "nombre": "Subfusil",
+        "precio": 8000,
+        "desc": "+10% de éxito en atracos",
+        "icono": "https://cdn.discordapp.com/emojis/1583283897691672687.png"
+      },
+      {
+        "clave": "rifle",
+        "nombre": "Rifle de francotirador",
+        "precio": 20000,
+        "desc": "+15% de éxito en atracos",
+        "icono": "https://cdn.discordapp.com/emojis/1583283901772595310.png"
+      },
+      {
+        "clave": "explosivos",
+        "nombre": "Explosivos",
+        "precio": 5000,
+        "desc": "+10% en bancos y blindados",
+        "icono": "https://cdn.discordapp.com/emojis/1583283904616595609.png"
+      },
+      {
+        "clave": "katana",
+        "nombre": "Katana",
+        "precio": 1200,
+        "desc": "+3% de éxito",
+        "icono": "https://cdn.discordapp.com/emojis/1583283906659225710.png"
+      }
+    ],
+    "casas": [
+      {
+        "clave": "apartamento",
+        "nombre": "Apartamento",
+        "precio": 15000,
+        "desc": "",
+        "icono": "https://cdn.discordapp.com/emojis/1583283909486059562.png"
+      },
+      {
+        "clave": "casa",
+        "nombre": "Casa en las afueras",
+        "precio": 45000,
+        "desc": "",
+        "icono": "https://cdn.discordapp.com/emojis/1583283909486059562.png"
+      },
+      {
+        "clave": "mansion",
+        "nombre": "Mansión",
+        "precio": 150000,
+        "desc": "",
+        "icono": "https://cdn.discordapp.com/emojis/1583283912296112150.png"
+      },
+      {
+        "clave": "penthouse",
+        "nombre": "Penthouse",
+        "precio": 500000,
+        "desc": "",
+        "icono": "https://cdn.discordapp.com/emojis/1583283912296112150.png"
+      }
+    ],
+    "mascotas": [
+      {
+        "clave": "perro",
+        "nombre": "Perro",
+        "precio": 5000,
+        "desc": "Huele a la policía: -1 de búsqueda por acción",
+        "icono": "https://cdn.discordapp.com/emojis/1583283918059348040.png"
+      },
+      {
+        "clave": "gato",
+        "nombre": "Gato",
+        "precio": 4000,
+        "desc": "+0.5% de interés en el banco",
+        "icono": "https://cdn.discordapp.com/emojis/1583283921490280509.png"
+      },
+      {
+        "clave": "loro",
+        "nombre": "Loro",
+        "precio": 2500,
+        "desc": "+10% de XP",
+        "icono": "https://cdn.discordapp.com/emojis/1583283923583246356.png"
+      },
+      {
+        "clave": "tigre",
+        "nombre": "Tigre",
+        "precio": 50000,
+        "desc": "+8% de éxito en crímenes",
+        "icono": "https://cdn.discordapp.com/emojis/1583283927379087463.png"
+      }
+    ],
+    "vehiculos": [
+      {
+        "clave": "moto",
+        "nombre": "Moto",
+        "precio": 12000,
+        "desc": "+5% de escape",
+        "icono": "https://cdn.discordapp.com/emojis/1583283933343383754.png"
+      },
+      {
+        "clave": "deportivo",
+        "nombre": "Deportivo",
+        "precio": 60000,
+        "desc": "+12% de escape",
+        "icono": "https://cdn.discordapp.com/emojis/1583283933343383754.png"
+      },
+      {
+        "clave": "blindado",
+        "nombre": "Blindado",
+        "precio": 180000,
+        "desc": "+15% de escape, +10% en atracos",
+        "icono": "https://cdn.discordapp.com/emojis/1583283933343383754.png"
+      }
+    ],
+    "consumibles": [
+      {
+        "clave": "bebida_energetica",
+        "nombre": "Bebida energética",
+        "precio": 800,
+        "desc": "Recupera 40 de energía",
+        "icono": "https://cdn.discordapp.com/emojis/1583292965965799436.png"
+      },
+      {
+        "clave": "botiquin",
+        "nombre": "Botiquín",
+        "precio": 1000,
+        "desc": "Recupera 50 de vida",
+        "icono": "https://cdn.discordapp.com/emojis/1583292969015058513.png"
+      },
+      {
+        "clave": "chip_hackeo",
+        "nombre": "Chip de hackeo",
+        "precio": 2500,
+        "desc": "+15% en minijuegos de habilidad",
+        "icono": "https://cdn.discordapp.com/emojis/1583293002166837268.png"
+      }
+    ]
+  },
+  "jerarquia": [
+    {
+      "nombre": "⚜️ Soberano de Génesis",
+      "color": "#ffd700",
+      "posicion": 21
+    },
+    {
+      "nombre": "🏛️ Gran Canciller",
+      "color": "#ff3131",
+      "posicion": 20
+    },
+    {
+      "nombre": "⚖️ Magistrado",
+      "color": "#8a2be2",
+      "posicion": 19
+    },
+    {
+      "nombre": "🛡️ Guardián de la Ciudad",
+      "color": "#00e5ff",
+      "posicion": 18
+    },
+    {
+      "nombre": "🔍 Inspector",
+      "color": "#39ff14",
+      "posicion": 17
+    },
+    {
+      "nombre": "🕊️ Mediador",
+      "color": "#9e9e9e",
+      "posicion": 16
+    },
+    {
+      "nombre": "👑 Alcalde",
+      "color": "#ffd700",
+      "posicion": 15
+    },
+    {
+      "nombre": "🚔 Jefe de Policía",
+      "color": "#1e90ff",
+      "posicion": 14
+    },
+    {
+      "nombre": "🕵️ Detective",
+      "color": "#00bfff",
+      "posicion": 13
+    },
+    {
+      "nombre": "👮 Oficial",
+      "color": "#4169e1",
+      "posicion": 12
+    },
+    {
+      "nombre": "🕶️ Sindicato",
+      "color": "#8a2be2",
+      "posicion": 11
+    },
+    {
+      "nombre": "💻 Hacker",
+      "color": "#39ff14",
+      "posicion": 10
+    },
+    {
+      "nombre": "🧪 Cartel",
+      "color": "#ff3131",
+      "posicion": 9
+    },
+    {
+      "nombre": "🌆 Ciudadano",
+      "color": "#9e9e9e",
+      "posicion": 8
+    }
+  ],
+  "academia": {
+    "total": 165,
+    "materias": [
+      {
+        "materia": "Matemáticas",
+        "total": 28
+      },
+      {
+        "materia": "Inglés",
+        "total": 12
+      },
+      {
+        "materia": "Francés",
+        "total": 8
+      },
+      {
+        "materia": "Ciencias Naturales",
+        "total": 14
+      },
+      {
+        "materia": "Ciencias Sociales",
+        "total": 23
+      },
+      {
+        "materia": "Educación Artística",
+        "total": 4
+      },
+      {
+        "materia": "Educación Física",
+        "total": 13
+      },
+      {
+        "materia": "Formación Humana",
+        "total": 12
+      },
+      {
+        "materia": "Lengua Española",
+        "total": 38
+      },
+      {
+        "materia": "Opt. Lengua Española",
+        "total": 7
+      },
+      {
+        "materia": "Opt. de Sociales",
+        "total": 6
+      }
+    ]
+  }
+}
