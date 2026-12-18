@@ -20,19 +20,22 @@ test('la página se renderiza con datos.json', async () => {
   const { window } = dom;
 
   window.fetch = async () => ({ ok: true, json: async () => datos });
+  window.matchMedia = () => ({ matches: true, addEventListener() {}, removeEventListener() {} });
   window.requestAnimationFrame = (cb) => setTimeout(() => cb(window.performance.now()), 0);
+  window.HTMLMediaElement.prototype.play = () => Promise.resolve();
+  window.HTMLMediaElement.prototype.pause = () => {};
 
   window.eval(app);
-  await new Promise((r) => setTimeout(r, 120));
+  await new Promise((r) => setTimeout(r, 200));
 
   const doc = window.document;
-  assert.equal(doc.body.textContent.includes('No se pudo cargar datos.json'), false);
-  assert.ok(doc.querySelectorAll('#ranking-lista .ranking-fila').length > 0);
-  assert.ok(doc.querySelector('#ranking-lista .rank-avatar'));
+  assert.equal(doc.body.textContent.includes('No se pudo cargar el registro'), false);
+  assert.ok(doc.querySelectorAll('#ranking-lista .fila').length > 0);
+  assert.ok(doc.querySelector('#ranking-lista .avatar'));
+  assert.match(doc.querySelector('#total').textContent, /𝓖\$/);
   assert.ok(doc.querySelectorAll('#catalogo-grid .item').length > 0);
-  assert.ok(doc.querySelectorAll('#orden-lista .orden-fila').length > 0);
-  assert.match(doc.querySelector('#dona-total').textContent, /𝓖\$/);
-  assert.ok(doc.querySelector('#evento-nombre').textContent.length > 0);
-  assert.ok(doc.querySelector('#discord-slot .discord-btn'));
+  assert.ok(doc.querySelectorAll('#orden-lista .rol').length > 0);
+  assert.equal(doc.querySelectorAll('#pills button').length, 8);
+  assert.ok(doc.querySelector('#sesion .entrar'));
   window.close();
 });

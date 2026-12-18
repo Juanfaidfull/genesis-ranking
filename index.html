@@ -1,133 +1,129 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GENESIS CITY · Registro de la Ciudad</title>
-  <meta name="description" content="Registro público de jugadores, economía y poder de Genesis City.">
-  <meta name="theme-color" content="#08060d">
-  <link rel="icon" type="image/png" href="assets/logo_gc.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genesis City</title>
+<meta name="description" content="Registro público de ciudadanos, economía y poder de Genesis City.">
+<meta name="theme-color" content="#0a0f1a">
+<link rel="icon" type="image/png" href="assets/logo_gc.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Orbitron:wght@600..900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="fondo-ciudad" aria-hidden="true"><div class="fondo-ciudad-img"></div></div>
-  <div class="fondo-grid" aria-hidden="true"></div>
+<div class="fondo" aria-hidden="true">
+  <video id="fondo-video" autoplay muted loop playsinline preload="auto">
+    <source src="assets/fondo.mp4" type="video/mp4">
+  </video>
+</div>
 
-  <header class="barra">
-    <a class="marca" href="#inicio">
-      <img src="assets/logo_gc.png" alt="">
-      <span>GENESIS CITY</span>
-    </a>
-    <nav class="nav">
-      <a href="#ranking">Ranking</a>
-      <a href="#economia">Economía</a>
-      <a href="#catalogo">Mercado</a>
-      <a href="#orden">Orden</a>
-    </nav>
-    <div id="discord-slot" class="discord-slot"></div>
-  </header>
+<header class="top">
+  <div class="wrap barra">
+    <a class="marca" href="#inicio" data-ir="0"><img src="assets/logo_gc.png" alt="">Genesis City</a>
+    <div id="sesion"></div>
+  </div>
+</header>
 
-  <main>
-    <section class="hero" id="inicio">
-      <div class="hero-copy">
-        <h1>GENESIS<br><em>CITY</em></h1>
-        <p class="hero-dato" id="hero-dato">Cargando la ciudad…</p>
-        <div class="hero-botones">
-          <a class="boton" href="#ranking">VER RANKING</a>
-          <a class="boton fantasma" href="#catalogo">MERCADO</a>
+<main class="stage" id="stage">
+  <div class="track" id="track">
+
+    <section class="panel activo" id="inicio" aria-hidden="false">
+      <div class="panel-in wrap">
+        <div class="portada">
+          <img class="moneda" src="assets/logo_gc.png" alt="">
+          <h1 class="titulo">GENESIS RANKING</h1>
+        </div>
+        <div class="cifras" aria-label="Cifras">
+          <div><span>Ciudadanos</span><b id="dato-jugadores">0</b></div>
+          <div><span>En circulación</span><b id="dato-dinero">0</b></div>
+          <div><span>Miembros</span><b id="dato-miembros">0</b></div>
+          <div><span>Boosts</span><b id="dato-boosts">0</b></div>
         </div>
       </div>
-      <div class="hero-emblema">
-        <img src="assets/logo_gc.png" alt="Genesis City">
+    </section>
+
+    <section class="panel" id="ranking" aria-hidden="true">
+      <div class="panel-in wrap">
+        <div class="cab"><h2>Ranking</h2><small id="actualizado"></small></div>
+        <div class="tabla-cab" aria-hidden="true"><span>Nº</span><span></span><span>Ciudadano</span><span>Patrimonio</span></div>
+        <ol class="lista" id="ranking-lista"></ol>
       </div>
     </section>
 
-    <section class="tira-datos" aria-label="Datos de la ciudad">
-      <div><b id="dato-jugadores">0</b><span>CIUDADANOS</span></div>
-      <div><b id="dato-dinero">0</b><span>EN CIRCULACIÓN</span></div>
-      <div><b id="dato-miembros">0</b><span>EN EL SERVIDOR</span></div>
-      <div><b id="dato-boosts">0</b><span>BOOSTS</span></div>
-    </section>
-
-    <section class="bloque" id="ranking">
-      <div class="cabecera-bloque">
-        <span class="numero">01</span>
-        <h2>Ranking</h2>
-        <span class="linea"></span>
-        <span class="nota" id="actualizado"></span>
+    <section class="panel" id="economia" aria-hidden="true">
+      <div class="panel-in wrap">
+        <div class="economia-card">
+          <div class="cab"><h2>Economía</h2></div>
+          <p class="total" id="total"></p>
+          <div class="stack" id="stack" aria-hidden="true"></div>
+          <ul class="leyenda" id="leyenda"></ul>
+        </div>
       </div>
-      <div class="ranking-lista" id="ranking-lista"></div>
     </section>
 
-    <section class="doble">
-      <article class="bloque caja" id="economia">
-        <div class="cabecera-bloque">
-          <span class="numero">02</span><h2>Economía</h2><span class="linea"></span>
+    <section class="panel" id="buscados" aria-hidden="true">
+      <div class="panel-in wrap">
+        <div class="economia-card">
+          <div class="cab"><h2>Buscados</h2></div>
+          <ol class="lista" id="lista-buscados"></ol>
         </div>
-        <div class="dona-wrap">
-          <div class="dona" id="dona"></div>
-          <div class="dona-centro"><span id="dona-total">0</span><small>EN LA CIUDAD</small></div>
-        </div>
-        <ul class="leyenda" id="leyenda"></ul>
-      </article>
-
-      <article class="bloque caja" id="buscados">
-        <div class="cabecera-bloque">
-          <span class="numero">03</span><h2>Buscados</h2><span class="linea"></span>
-        </div>
-        <ol class="buscados" id="lista-buscados"></ol>
-      </article>
-    </section>
-
-    <section class="bloque evento" id="evento">
-      <div class="evento-emoji" id="evento-emoji">🌆</div>
-      <div class="evento-info">
-        <span class="etiqueta">EVENTO ACTIVO</span>
-        <h2 id="evento-nombre">Sin eventos</h2>
-        <p id="evento-detalle">La ciudad está en calma.</p>
       </div>
-      <div class="evento-tiempo" id="evento-tiempo"></div>
     </section>
 
-    <section class="bloque" id="catalogo">
-      <div class="cabecera-bloque">
-        <span class="numero">04</span><h2>Mercado</h2><span class="linea"></span>
+    <section class="panel" id="evento" aria-hidden="true">
+      <div class="panel-in wrap">
+        <div class="evento">
+          <div>
+            <h3 id="evento-nombre"></h3>
+            <p id="evento-detalle"></p>
+          </div>
+          <div class="reloj" id="evento-reloj"><span>Termina en</span><b id="evento-tiempo"></b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="mercado" aria-hidden="true">
+      <div class="panel-in wrap">
+        <div class="cab"><h2>Mercado</h2></div>
         <div class="tabs" id="tabs">
-          <button class="activo" data-tab="armas">Armas</button>
-          <button data-tab="casas">Casas</button>
-          <button data-tab="mascotas">Mascotas</button>
-          <button data-tab="vehiculos">Vehículos</button>
-          <button data-tab="consumibles">Extras</button>
+          <button class="activo" data-tab="armas" aria-pressed="true">Armas</button>
+          <button data-tab="casas" aria-pressed="false">Casas</button>
+          <button data-tab="mascotas" aria-pressed="false">Mascotas</button>
+          <button data-tab="vehiculos" aria-pressed="false">Vehículos</button>
+          <button data-tab="consumibles" aria-pressed="false">Extras</button>
         </div>
+        <div class="rejilla catalogo" id="catalogo-grid"></div>
       </div>
-      <div class="catalogo-grid" id="catalogo-grid"></div>
     </section>
 
-    <section class="bloque" id="orden">
-      <div class="cabecera-bloque">
-        <span class="numero">05</span><h2>La Orden</h2><span class="linea"></span>
+    <section class="panel" id="orden" aria-hidden="true">
+      <div class="panel-in wrap">
+        <div class="cab"><h2>La Orden</h2></div>
+        <div class="rejilla orden" id="orden-lista"></div>
       </div>
-      <div class="orden-lista" id="orden-lista"></div>
     </section>
 
-    <section class="bloque" id="movimientos">
-      <div class="cabecera-bloque">
-        <span class="numero">06</span><h2>Movimientos</h2><span class="linea"></span>
+    <section class="panel" id="movimientos" aria-hidden="true">
+      <div class="panel-in wrap">
+        <div class="cab"><h2>Movimientos</h2></div>
+        <div class="rejilla movs" id="lista-movimientos"></div>
       </div>
-      <div class="movimientos" id="movimientos"></div>
     </section>
-  </main>
 
-  <footer class="pie">
-    <img src="assets/logo_gc.png" alt="">
-    <span>GENESIS CITY</span>
-    <span class="pie-punto">·</span>
-    <span id="anio"></span>
-  </footer>
+  </div>
+</main>
 
-  <script src="app.js"></script>
+<nav class="dock" aria-label="Categorías">
+  <div class="dock-in">
+    <button class="flecha" id="flecha-ant" type="button" aria-label="Categoría anterior">‹</button>
+    <div class="pills" id="pills" role="tablist"></div>
+    <button class="flecha" id="flecha-sig" type="button" aria-label="Categoría siguiente">›</button>
+  </div>
+</nav>
+
+
+<script src="app.js"></script>
 </body>
 </html>
