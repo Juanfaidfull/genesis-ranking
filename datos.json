@@ -5,7 +5,7 @@
     "simbolo": "𝓖$",
     "nombre": "Dólar de Génesis"
   },
-  "actualizado": "2026-12-18T03:31:34.463Z",
+  "actualizado": "2026-12-18T03:45:30.005Z",
   "servidor": {
     "nombre": "GÉNESIS CITY",
     "miembros": 3,
@@ -27,7 +27,8 @@
   "top": [
     {
       "id": "1284648655592095786",
-      "alias": "Ciudadano 5786",
+      "alias": "ᎫᏬᎯ𐒐 `𖹭´ 𝜔𝜄𝜏𝘩𝜎𝜇𝜏",
+      "avatar": "https://cdn.discordapp.com/avatars/1284648655592095786/5cb5c0876c259dff8100a2c0f21eb004.png?size=128",
       "nivel": 1,
       "total": 1167,
       "efectivo": 0,
@@ -36,14 +37,7 @@
       "heat": 0
     }
   ],
-  "buscados": [
-    {
-      "id": "1284648655592095786",
-      "alias": "Ciudadano 5786",
-      "heat": 0,
-      "nivel": 1
-    }
-  ],
+  "buscados": [],
   "evento": {
     "nombre": "Noche de suerte",
     "emoji": "🍀",
@@ -51,28 +45,28 @@
   },
   "transacciones": [
     {
-      "alias": "Ciudadano 5786",
+      "alias": "ᎫᏬᎯ𐒐 `𖹭´ 𝜔𝜄𝜏𝘩𝜎𝜇𝜏",
       "tipo": "deposito",
       "monto": 567,
       "detalle": "Efectivo al banco",
       "ts": 1797552171802
     },
     {
-      "alias": "Ciudadano 5786",
+      "alias": "ᎫᏬᎯ𐒐 `𖹭´ 𝜔𝜄𝜏𝘩𝜎𝜇𝜏",
       "tipo": "deposito",
       "monto": 200,
       "detalle": "Efectivo al banco",
       "ts": 1797552160920
     },
     {
-      "alias": "Ciudadano 5786",
+      "alias": "ᎫᏬᎯ𐒐 `𖹭´ 𝜔𝜄𝜏𝘩𝜎𝜇𝜏",
       "tipo": "deposito",
       "monto": 400,
       "detalle": "Efectivo al banco",
       "ts": 1797552144641
     },
     {
-      "alias": "Ciudadano 5786",
+      "alias": "ᎫᏬᎯ𐒐 `𖹭´ 𝜔𝜄𝜏𝘩𝜎𝜇𝜏",
       "tipo": "trabajo",
       "monto": 417,
       "detalle": "Taxi",

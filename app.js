@@ -44,16 +44,25 @@ async function cargarDiscord() {
   } catch { return null; }
 }
 
+function avatarDefecto(id) {
+  try { return `https://cdn.discordapp.com/embed/avatars/${Number((BigInt(id) >> 22n) % 6n)}.png`; } catch { return ''; }
+}
+
 function avatarUrl(u) {
-  if (u.avatar) return `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.png?size=128`;
-  const n = Number((BigInt(u.id) >> 22n) % 6n);
-  return `https://cdn.discordapp.com/embed/avatars/${n}.png`;
+  if (u.avatar) {
+    const ext = u.avatar.startsWith('a_') ? 'gif' : 'png';
+    return `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.${ext}?size=128`;
+  }
+  return avatarDefecto(u.id);
 }
 
 function renderDiscord() {
   const slot = $('#discord-slot');
   if (viewer) {
-    slot.innerHTML = `<div class="cuenta"><img src="${avatarUrl(viewer)}" alt="">
+    const enTop = (D?.top || []).find((x) => String(x.id) === String(viewer.id));
+    const foto = enTop?.avatar || avatarUrl(viewer);
+    slot.innerHTML = `<div class="cuenta">
+      <img src="${foto}" alt="" onerror="this.src='${avatarDefecto(viewer.id)}'">
       <span>${viewer.global_name || viewer.username}</span>
       <button id="salir-discord" title="Desconectar">×</button></div>`;
     slot.querySelector('#salir-discord').addEventListener('click', () => {
@@ -75,7 +84,6 @@ function renderDatos() {
   $('#dato-miembros').textContent = fmt(D.servidor.miembros);
   $('#dato-boosts').textContent = fmt(D.servidor.boosts);
   $('#hero-dato').textContent = `${r.jugadores} ciudadanos · ${dinero(r.dineroTotal)} en circulación · nivel medio ${r.nivelMedio}`;
-  $('#fecha-hero').textContent = new Date().toLocaleDateString('es-DO', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
   $('#actualizado').textContent = `ACTUALIZADO ${fecha(D.actualizado).toUpperCase()} ${hora(D.actualizado)}`;
   $('#anio').textContent = new Date().getFullYear();
 }
@@ -89,6 +97,8 @@ function renderRanking() {
     const nombre = yo ? (viewer.global_name || viewer.username) : x.alias;
     return `<div class="ranking-fila ${yo ? 'yo' : ''}">
       <div class="puesto">${String(i + 1).padStart(2, '0')}</div>
+      <img class="rank-avatar" src="${x.avatar || avatarDefecto(x.id)}" alt=""
+        onerror="this.src='${avatarDefecto(x.id)}'">
       <div class="ranking-datos">
         <div class="ranking-nombre">
           <strong>${nombre}</strong>
@@ -100,8 +110,7 @@ function renderRanking() {
       <div class="monto">${dinero(x.total)}</div>
     </div>`;
   }).join('');
-  $('#ranking-lista').innerHTML = html + (lista.length < 3
-    ? '<div class="vacio">La ciudad espera más ciudadanos.</div>' : '');
+  $('#ranking-lista').innerHTML = html;
   requestAnimationFrame(() => {
     document.querySelectorAll('.barra-rank i').forEach((el) => { el.style.width = `${el.dataset.ancho}%`; });
   });
@@ -136,7 +145,7 @@ function renderBuscados() {
       <span class="nombre">${x.alias}</span>
       <span class="estrellas">${estrellas(x.heat)}</span>
       <span class="barra-heat"><i style="width:${Math.min(100, x.heat || 0)}%"></i></span>
-    </li>`).join('') : '<div class="vacio">Nadie está siendo buscado.</div>';
+    </li>`).join('') : '<div class="vacio">Sin búsquedas activas.</div>';
 }
 
 // ---------------------------------------------------------------- evento

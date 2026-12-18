@@ -27,7 +27,8 @@ test('la página se renderiza con datos.json', async () => {
 
   const doc = window.document;
   assert.equal(doc.body.textContent.includes('No se pudo cargar datos.json'), false);
-  assert.match(doc.querySelector('#ranking-lista').textContent, /Ciudadano/);
+  assert.ok(doc.querySelectorAll('#ranking-lista .ranking-fila').length > 0);
+  assert.ok(doc.querySelector('#ranking-lista .rank-avatar'));
   assert.ok(doc.querySelectorAll('#catalogo-grid .item').length > 0);
   assert.ok(doc.querySelectorAll('#orden-lista .orden-fila').length > 0);
   assert.match(doc.querySelector('#dona-total').textContent, /𝓖\$/);
