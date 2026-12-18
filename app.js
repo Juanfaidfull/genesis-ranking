@@ -185,6 +185,13 @@ function renderEvento() {
     if (!s) {
       $('#evento-tiempo').textContent = 'Finalizado';
       clearInterval(timerEvento);
+      setTimeout(async () => {
+        try {
+          D = await cargarDatos();
+          renderEvento();
+          renderMovimientos();
+        } catch { /* sin red */ }
+      }, 5000);
       return;
     }
     const h = Math.floor(s / 3600);
@@ -286,6 +293,22 @@ async function main() {
   renderMovimientos();
   initNav();
   iniciarFondo();
+
+  // Mantiene la página al día sin recargar.
+  setInterval(async () => {
+    try {
+      D = await cargarDatos();
+      const tab = document.querySelector('#tabs button.activo')?.dataset.tab || 'armas';
+      renderDatos();
+      renderRanking();
+      renderEconomia();
+      renderBuscados();
+      renderEvento();
+      renderCatalogo(tab);
+      renderOrden();
+      renderMovimientos();
+    } catch { /* sin red */ }
+  }, 5 * 60 * 1000);
 }
 
 
