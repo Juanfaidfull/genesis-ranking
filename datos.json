@@ -5,7 +5,7 @@
     "simbolo": "𝓖$",
     "nombre": "Dólar de Génesis"
   },
-  "actualizado": "2026-12-18T20:31:07.603Z",
+  "actualizado": "2026-12-18T21:16:28.603Z",
   "servidor": {
     "nombre": "GÉNESIS CITY",
     "miembros": 4,
@@ -17,9 +17,9 @@
     "icono": "https://cdn.discordapp.com/icons/1583265400034955317/fb68dc4fb45afa5aa5cc56e25f6589c3.png?size=256"
   },
   "resumen": {
-    "jugadores": 1,
-    "dineroTotal": 1167,
-    "efectivo": 0,
+    "jugadores": 2,
+    "dineroTotal": 1917,
+    "efectivo": 750,
     "banco": 1167,
     "sucio": 0,
     "nivelMedio": 1
@@ -33,6 +33,17 @@
       "total": 1167,
       "efectivo": 0,
       "banco": 1167,
+      "sucio": 0,
+      "heat": 0
+    },
+    {
+      "id": "1438345740681482291",
+      "alias": "Donsiu",
+      "avatar": "https://cdn.discordapp.com/avatars/1438345740681482291/e8ff95f3082670d31fdef86a334b4dee.png?size=128",
+      "nivel": 1,
+      "total": 750,
+      "efectivo": 750,
+      "banco": 0,
       "sucio": 0,
       "heat": 0
     }
@@ -361,6 +372,24 @@
         "control": "Neutral",
         "puntos": {},
         "actualizado": 1797578484778
+      }
+    ],
+    "miembros": [
+      {
+        "id": "1284648655592095786",
+        "nombre": "ᎫᏬᎯ𐒐 `𖹭´ 𝜔𝜄𝜏𝘩𝜎𝜇𝜏",
+        "avatar": "https://cdn.discordapp.com/avatars/1284648655592095786/5cb5c0876c259dff8100a2c0f21eb004.png?size=128",
+        "faccion": "orden",
+        "distrito": "colinas",
+        "puntos": 1
+      },
+      {
+        "id": "1438345740681482291",
+        "nombre": "Donsiu",
+        "avatar": "https://cdn.discordapp.com/avatars/1438345740681482291/e8ff95f3082670d31fdef86a334b4dee.png?size=128",
+        "faccion": "orden",
+        "distrito": "colinas",
+        "puntos": 1
       }
     ]
   }

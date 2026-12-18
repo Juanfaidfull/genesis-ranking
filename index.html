@@ -7,15 +7,6 @@
 <meta name="description" content="Registro público de ciudadanos, economía y poder de Genesis City.">
 <meta name="theme-color" content="#0a0f1a">
 <link rel="icon" type="image/png" href="assets/logo_gc.png">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta property="og:type" content="website">
-<meta property="og:title" content="GENESIS CITY · Registro de la Ciudad">
-<meta property="og:description" content="Ranking, economía, mercado y poder de Genesis City.">
-<meta property="og:url" content="https://is.gd/genesisrank">
-<meta property="og:image" content="https://juanfaidfull.github.io/genesis-ranking/assets/banner_grande.png">
-<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Orbitron:wght@600..900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -53,6 +44,16 @@
       </div>
     </section>
 
+    <section class="panel" id="mapa" aria-hidden="true">
+      <div class="mapa-wrap">
+        <div class="globo-caja" id="globo-caja">
+          <canvas id="globo"></canvas>
+          <div class="leyenda-f" id="leyenda-f"></div>
+        </div>
+        <div class="distritos" id="distritos"></div>
+      </div>
+    </section>
+
     <section class="panel" id="ranking" aria-hidden="true">
       <div class="panel-in wrap">
         <div class="cab"><h2>Ranking</h2><small id="actualizado"></small></div>
@@ -68,16 +69,6 @@
           <p class="total" id="total"></p>
           <div class="stack" id="stack" aria-hidden="true"></div>
           <ul class="leyenda" id="leyenda"></ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel" id="mapa" aria-hidden="true">
-      <div class="panel-in wrap">
-        <div class="economia-card">
-          <div class="cab"><h2>Mapa</h2><small id="mapa-nota"></small></div>
-          <div class="mapa-grid" id="mapa-grid"></div>
-          <div class="mapa-totales" id="mapa-totales"></div>
         </div>
       </div>
     </section>
